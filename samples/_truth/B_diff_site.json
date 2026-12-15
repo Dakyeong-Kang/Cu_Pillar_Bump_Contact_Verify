@@ -1,0 +1,84 @@
+{
+  "before": [
+    {
+      "id": 1,
+      "x": 38.0,
+      "height": 35.01,
+      "body_width": 25.09
+    },
+    {
+      "id": 2,
+      "x": 78.0,
+      "height": 34.79,
+      "body_width": 25.42
+    },
+    {
+      "id": 3,
+      "x": 118.0,
+      "height": 34.62,
+      "body_width": 24.8
+    },
+    {
+      "id": 4,
+      "x": 158.0,
+      "height": 35.33,
+      "body_width": 25.21
+    },
+    {
+      "id": 5,
+      "x": 198.0,
+      "height": 34.92,
+      "body_width": 24.58
+    },
+    {
+      "id": 6,
+      "x": 238.0,
+      "height": 35.96,
+      "body_width": 25.24
+    },
+    {
+      "id": 7,
+      "x": 278.0,
+      "height": 35.54,
+      "body_width": 24.74
+    }
+  ],
+  "after": [
+    {
+      "id": 1,
+      "x": 55.0,
+      "height": 31.84,
+      "body_width": 24.65
+    },
+    {
+      "id": 2,
+      "x": 95.0,
+      "height": 33.21,
+      "body_width": 24.84
+    },
+    {
+      "id": 3,
+      "x": 135.0,
+      "height": 33.51,
+      "body_width": 25.24
+    },
+    {
+      "id": 4,
+      "x": 175.0,
+      "height": 33.27,
+      "body_width": 24.82
+    },
+    {
+      "id": 5,
+      "x": 215.0,
+      "height": 33.54,
+      "body_width": 25.54
+    },
+    {
+      "id": 6,
+      "x": 255.0,
+      "height": 32.27,
+      "body_width": 24.89
+    }
+  ]
+}

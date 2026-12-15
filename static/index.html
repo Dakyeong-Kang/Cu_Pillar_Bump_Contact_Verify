@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cu pillar bump 전/후 분석 Agent</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>Cu pillar bump 전/후 분석 Agent</h1>
+    <p class="sub">contact 전·후 이미지 2장을 비교해 측정하고, 원인을 추정하고, 리포트를 만듭니다.</p>
+  </div>
+  <span class="model" id="model"></span>
+</header>
+
+<ol class="flow" id="flow" aria-label="Agent 흐름">
+  <li data-stage="request"><b>사용자 요청</b><span>이미지 2장</span></li>
+  <li data-stage="llm"><b>LLM이 필요한 행동 판단</b><span>어떤 Tool을 어떤 설정으로</span></li>
+  <li data-stage="tool"><b>Tool 실행</b><span>이 PC에서 이미지 처리</span></li>
+  <li data-stage="result"><b>실제 실행 결과</b><span>측정값·검증 결과</span></li>
+  <li data-stage="done"><b>업무 결과물</b><span>원인 해석 리포트</span></li>
+</ol>
+
+<div class="layout">
+  <aside class="panel">
+    <h2>입력</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-sample" aria-selected="true">예제 이미지</button>
+      <button type="button" role="tab" id="tab-upload" aria-selected="false">내 이미지 올리기</button>
+    </div>
+
+    <div id="pane-sample">
+      <div id="samples" class="samples"></div>
+      <div id="thumbs" class="thumbs"></div>
+      <p class="hint">예제는 합성 이미지입니다 (실제 장비 이미지 아님).</p>
+    </div>
+
+    <div id="pane-upload" hidden>
+      <label class="drop" for="files">
+        <input type="file" id="files" multiple accept=".png,.jpg,.jpeg,.tif,.tiff,.bmp,.json">
+        <span>전/후 이미지 2장 선택</span>
+      </label>
+      <ul id="picked" class="picked"></ul>
+      <details class="rule">
+        <summary>파일명 규칙</summary>
+        <p>파일명으로 전/후와 촬영 조건을 읽습니다.</p>
+        <code>lot12_siteA_before_x400_t90.png</code>
+        <ul>
+          <li>전/후: <code>before</code> · <code>after</code> (pre/post, 전/후도 가능)</li>
+          <li>배율: <code>x400</code>, <code>x1p5k</code></li>
+          <li>각도: <code>t90</code>(측면), <code>t60</code></li>
+          <li>위치(선택): <code>siteA</code>, <code>die12</code></li>
+        </ul>
+        <p>파일명에 못 넣으면 같은 이름의 <code>.json</code>을 함께 올립니다:
+          <code>{"role":"before","magnification":400,"tilt_deg":90,"um_per_px":0.198}</code></p>
+      </details>
+    </div>
+
+    <label class="field" for="request">Agent에게 전할 말 (선택)</label>
+    <textarea id="request" rows="2" placeholder="예) 두 사진은 서로 다른 위치입니다"></textarea>
+
+    <button type="button" id="start" class="primary">분석 시작</button>
+    <p class="hint">이미지는 이 PC 안에서만 처리합니다. LLM(OpenAI)에는 파일명과 측정 수치만 보냅니다.</p>
+  </aside>
+
+  <main>
+    <section class="panel">
+      <h2>Agent 진행 과정</h2>
+      <div id="notice" class="notice" hidden></div>
+      <ol id="timeline" class="timeline"></ol>
+      <p id="empty" class="empty">왼쪽에서 이미지를 고르고 [분석 시작]을 누르면, LLM이 어떤 Tool을 부르고 무엇이 돌아왔는지 순서대로 보입니다.</p>
+    </section>
+
+    <section class="panel" id="result" hidden>
+      <div class="result-head">
+        <h2 id="result-title">결과</h2>
+        <span id="stats" class="stats"></span>
+      </div>
+      <p id="answer" class="answer"></p>
+      <div id="links" class="links"></div>
+      <iframe id="report" title="리포트"></iframe>
+    </section>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
